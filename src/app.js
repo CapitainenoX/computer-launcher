@@ -73,7 +73,7 @@ function drawHead(canvas, acc) {
     img.crossOrigin = "anonymous";
     img.onload = () => { const w = canvas.width; c.drawImage(img, 8, 8, 8, 8, 0, 0, w, w); c.drawImage(img, 40, 8, 8, 8, 0, 0, w, w); };
     img.onerror = () => { img.onerror = null; img.src = "assets/icons/head1.png"; img.onload = () => c.drawImage(img, 0, 0, canvas.width, canvas.height); };
-    img.src = acc.skin;
+    img.src = acc.skin.replace(/^http:\/\//, "https://"); // accounts saved before the https fix
   } else {
     img.onload = () => { c.imageSmoothingEnabled = true; c.drawImage(img, 0, 0, canvas.width, canvas.height); };
     img.src = "assets/icons/head1.png";

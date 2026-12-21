@@ -1,6 +1,6 @@
 [package]
 name = "computer-launcher"
-version = "0.1.0"
+version = "0.1.1"
 description = "Launcher for Computer SMP and Computer Game"
 edition = "2021"
 

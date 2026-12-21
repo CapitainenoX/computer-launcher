@@ -43,8 +43,9 @@ Il n'existe pas d'API publique pour lire une liste blanche. Le launcher envoie u
 avec l'adresse `wl-<uuid>.check` ; le plugin `server/whitelist-ping` répond `wl:1` ou `wl:0` (tout autre ping reste normal).
 Tant que le plugin n'est pas installé sur le proxy de Computer SMP, l'entrée SMP reste cachée.
 
-Installation (sur la machine, avec sudo, quand personne ne joue) : copier `target/LauncherWhitelistPing-1.0.0.jar` et `install.sh`, puis
-`sudo sh install.sh LauncherWhitelistPing-1.0.0.jar` et redémarrer `computer-smp-proxy`.
+Installation : double-cliquer `server/whitelist-ping/installer.bat` et taper le mot de passe sudo du serveur.
+Il envoie le plugin par `Computeur SMP/scripts/administrer_pelican.py`, synchronise la liste blanche et redémarre le proxy
+seulement si personne n'est connecté (sinon il le dit : relancer plus tard).
 
 ## Connexion premium
 

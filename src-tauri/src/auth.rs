@@ -214,7 +214,7 @@ async fn finish(ms: Value, live: bool) -> Result<Account, String> {
     }
     let p: Value = r.json().await.map_err(|e| e.to_string())?;
     let uuid = p["id"].as_str().ok_or("Profil Minecraft introuvable.")?.to_string();
-    let skin = p["skins"].as_array().and_then(|s| s.iter().find(|x| x["state"] == "ACTIVE").or(s.first())).and_then(|s| s["url"].as_str()).map(str::to_string);
+    let skin = p["skins"].as_array().and_then(|s| s.iter().find(|x| x["state"] == "ACTIVE").or(s.first())).and_then(|s| s["url"].as_str()).map(|u| u.replacen("http://", "https://", 1));
     let acc = Account { id: format!("msa-{uuid}"), name: p["name"].as_str().unwrap_or("Joueur").into(), uuid, kind: "msa".into(), skin };
     let mut sec = store::secrets();
     sec.insert(acc.id.clone(), Secret { refresh_token: refresh, mc_token, mc_expires: expires, live });
