@@ -1,0 +1,148 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computer Launcher</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="scan" aria-hidden="true"></div>
+
+  <header class="bar" data-tauri-drag-region>
+    <div class="brand" data-tauri-drag-region>
+      <img src="assets/computer.png" alt="" class="brand-ico" data-tauri-drag-region>
+      <span class="pix" data-tauri-drag-region>Computer<b>Launcher</b></span>
+    </div>
+    <div class="win">
+      <button id="w-min" class="wbtn" title="Réduire" aria-label="Réduire"><svg viewBox="0 0 10 10"><rect x="1" y="5" width="8" height="1.6"/></svg></button>
+      <button id="w-close" class="wbtn close" title="Fermer" aria-label="Fermer"><svg viewBox="0 0 10 10"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM7 7h2v2H7zM7 1h2v2H7zM1 7h2v2H1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- Boot -->
+  <section id="boot" class="screen on" aria-live="polite">
+    <div class="crt">
+      <img src="assets/computer.png" alt="" class="crt-ico">
+      <div class="crt-line pix"><span id="boot-text"></span><i class="caret"></i></div>
+    </div>
+  </section>
+
+  <!-- Sign in -->
+  <section id="login" class="screen">
+    <div class="login">
+      <div class="login-head reveal">
+        <img src="assets/computer.png" alt="" class="login-ico">
+        <h1 class="pix">Connexion</h1>
+        <p class="dim">Un compte pour Computer Game et Computer SMP.</p>
+      </div>
+      <div class="login-grid">
+        <button id="ms" class="tile reveal">
+          <span class="tile-ico"><img src="assets/icons/crown.png" alt=""></span>
+          <span class="tile-txt"><b class="pix">Premium</b><span>Compte Microsoft. Accès à Computer SMP si tu es sur la liste blanche.</span></span>
+          <span id="ms-note" class="tile-note"></span>
+        </button>
+        <form id="off" class="tile reveal" autocomplete="off">
+          <span class="tile-ico"><img src="assets/icons/head1.png" alt=""></span>
+          <span class="tile-txt"><b class="pix">Pseudo</b><span>Sans compte Microsoft : Computer Game seulement.</span></span>
+          <div class="field">
+            <input id="off-name" maxlength="16" spellcheck="false" placeholder="TonPseudo" aria-label="Pseudo">
+            <button class="btn-mini pix" type="submit">Entrer</button>
+          </div>
+        </form>
+      </div>
+      <div id="known" class="known reveal"></div>
+      <button id="login-back" class="link reveal" hidden>← Retour</button>
+    </div>
+  </section>
+
+  <!-- Home -->
+  <section id="home" class="screen">
+    <aside class="side">
+      <button id="me" class="me reveal" title="Changer de compte">
+        <canvas id="me-head" width="48" height="48"></canvas>
+        <span class="me-txt"><b id="me-name"></b><small id="me-kind"></small></span>
+        <img src="assets/icons/loop.png" alt="" class="me-swap">
+      </button>
+
+      <h2 class="label pix reveal">Performance</h2>
+      <div id="profiles" class="profiles" role="radiogroup" aria-label="Profil de performance"></div>
+
+      <h2 class="label pix reveal">Au lancement</h2>
+      <div class="seg reveal" role="radiogroup" aria-label="Mode de lancement">
+        <button data-mode="join" role="radio"><img src="assets/icons/bolt.png" alt="">Rejoindre</button>
+        <button data-mode="menu" role="radio"><img src="assets/icons/grid.png" alt="">Menu du jeu</button>
+        <i class="seg-knob"></i>
+      </div>
+
+      <div class="side-foot reveal">
+        <button id="open-settings" class="ghost"><img src="assets/icons/gear.png" alt="">Réglages</button>
+        <span id="ver" class="dim mono"></span>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <nav id="tabs" class="tabs reveal" role="tablist"></nav>
+
+      <div class="hero">
+        <div class="art-wrap">
+          <div class="halo"></div>
+          <img id="art" class="art" src="assets/logo-game.png" alt="">
+        </div>
+        <div class="info">
+          <img id="banner" class="banner" src="assets/banner-game.png" alt="">
+          <p id="motd" class="motd"></p>
+          <div class="stats">
+            <span class="stat"><i id="dot" class="dot"></i><b id="st-state">…</b></span>
+            <span class="stat"><img src="assets/icons/people.png" alt=""><b id="st-players">–</b></span>
+            <span class="stat"><img id="st-bars" src="assets/icons/bars3.png" alt=""><b id="st-ping">–</b></span>
+            <span class="stat mono dim" id="st-host"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="launch">
+        <div class="progress" id="progress" aria-hidden="true">
+          <div class="pg-top"><span id="pg-stage" class="pix"></span><span id="pg-num" class="mono"></span></div>
+          <div class="pg-track"><div id="pg-fill" class="pg-fill"></div></div>
+        </div>
+        <button id="play" class="play">
+          <span class="play-shine"></span>
+          <span class="play-txt pix" id="play-txt">Jouer</span>
+          <svg class="play-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1h2v2H3zM5 3h2v2H5zM7 5h2v2H7zM5 7h2v2H5zM3 9h2v2H3z"/></svg>
+        </button>
+        <p id="play-sub" class="play-sub dim"></p>
+      </div>
+    </main>
+  </section>
+
+  <!-- Settings -->
+  <div id="scrim" class="scrim"></div>
+  <aside id="settings" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 class="pix">Réglages</h2>
+      <button id="close-settings" class="wbtn" aria-label="Fermer"><svg viewBox="0 0 10 10"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM7 7h2v2H7zM7 1h2v2H7zM1 7h2v2H1z"/></svg></button>
+    </div>
+    <div class="set">
+      <div class="set-row col">
+        <div class="set-top"><span>Mémoire du jeu</span><b id="ram-val" class="mono"></b></div>
+        <input id="ram" type="range" min="1536" max="8192" step="256">
+        <button id="ram-auto" class="link">Automatique selon le profil</button>
+      </div>
+      <label class="set-row"><span>Cacher le launcher pendant le jeu</span><input id="close-launch" type="checkbox" class="tog"></label>
+      <div class="set-row"><span>Dossier du profil</span><button id="open-dir" class="btn-mini pix">Ouvrir</button></div>
+      <div class="set-row col">
+        <div class="set-top"><span>Mises à jour</span><button id="check-up" class="btn-mini pix">Vérifier</button></div>
+        <p id="up-txt" class="dim small"></p>
+        <button id="install-up" class="btn-mini lime pix" hidden>Installer et redémarrer</button>
+      </div>
+      <div class="set-row"><span>Compte</span><button id="logout" class="btn-mini red pix">Déconnexion</button></div>
+      <p id="data-dir" class="dim small mono"></p>
+    </div>
+  </aside>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
