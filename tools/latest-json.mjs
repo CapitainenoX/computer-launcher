@@ -2,8 +2,9 @@
 // Usage: node tools/latest-json.mjs [baseUrl]
 import { readFileSync, readdirSync, mkdirSync, copyFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const root = fileURLToPath(new URL("..", import.meta.url));
 const conf = JSON.parse(readFileSync(join(root, "src-tauri/tauri.conf.json"), "utf8"));
 const version = conf.version;
 const base = process.argv[2] || `https://github.com/CapitainenoX/computer-launcher/releases/download/v${version}`;
